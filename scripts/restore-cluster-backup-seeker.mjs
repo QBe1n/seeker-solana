@@ -7,8 +7,8 @@
  *   BACKUP_GZ=/path/to/file.backup.gz npm run db:restore-backup
  *
  * Prereq: local stack running (`npm run db:start`), migrations applied (`npm run db:reset` or first start).
- * Pipe:  node scripts/restore-cluster-backup-seeker.mjs | psql "$DB_URL"
- * Or:   node scripts/restore-cluster-backup-seeker.mjs | npx supabase db execute --file -   (if supported)
+ * Apply (auto DB URL + psql):  npm run db:restore-apply -- /path/to/backup.backup.gz
+ * Manual pipe:               node scripts/restore-cluster-backup-seeker.mjs | psql "$(npx supabase status -o json | jq -r .DBUrl)"
  */
 
 import { createReadStream } from 'node:fs';
