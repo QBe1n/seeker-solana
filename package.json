@@ -13,7 +13,8 @@
       "local:env": "node scripts/sync-local-env.mjs",
       "local:demo": "node add_demo_user_local.js",
       "local:up": "npm run db:start && npm run local:env",
-      "db:restore-backup": "node scripts/restore-cluster-backup-seeker.mjs"
+      "db:restore-backup": "node scripts/restore-cluster-backup-seeker.mjs",
+      "db:restore-apply": "node scripts/apply-cluster-restore.mjs"
     },
     "dependencies": {
       "@supabase/supabase-js": "^2.39.3",
