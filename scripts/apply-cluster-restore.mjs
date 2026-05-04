@@ -66,15 +66,19 @@ psql.on('error', (err) => {
   process.exit(1);
 });
 
-let nodeCode;
+let nodeCode = null;
 node.on('close', (code) => {
   nodeCode = code;
   psql.stdin.end();
+  if (code !== 0) {
+    psql.kill('SIGTERM');
+    process.exit(code ?? 1);
+  }
 });
 
 psql.on('close', (code) => {
-  if (nodeCode !== 0) process.exit(nodeCode ?? 1);
+  if (nodeCode !== 0 && nodeCode !== null) process.exit(nodeCode);
   if (code !== 0) process.exit(code ?? 1);
-  console.error('\nRestore finished. Run: npm run local:env && npm run dev');
+  console.log('\nRestore finished. Run: npm run local:env && npm run dev');
   process.exit(0);
 });
