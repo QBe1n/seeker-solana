@@ -8,11 +8,18 @@
 
 import { createClient } from '@supabase/supabase-js';
 import { execSync } from 'child_process';
+import { dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+const repoRoot = dirname(fileURLToPath(import.meta.url));
 
 // Get local Supabase credentials
 function getLocalSupabaseConfig() {
   try {
-    const status = execSync('supabase status --output json', { encoding: 'utf-8' });
+    const status = execSync('npx --yes supabase@latest status --output json', {
+      encoding: 'utf-8',
+      cwd: repoRoot,
+    });
     const config = JSON.parse(status);
     
     return {
@@ -23,9 +30,9 @@ function getLocalSupabaseConfig() {
     };
   } catch (error) {
     console.error('❌ Error: Could not get Supabase status. Is Supabase running?');
-    console.error('   Run: supabase start');
+    console.error('   Run: npm run db:start');
     console.error('\nIf you prefer manual setup:');
-    console.error('   1. Get URL and keys from: supabase status');
+    console.error('   1. Get URL and keys from: npx supabase status');
     console.error('   2. Set environment variables:');
     console.error('      export SUPABASE_URL=http://localhost:54321');
     console.error('      export SUPABASE_SERVICE_ROLE_KEY=<your-key>');

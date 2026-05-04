@@ -1,0 +1,1 @@
+-- Optional seed data after migrations (local). Add INSERTs here if needed.
