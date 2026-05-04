@@ -39,6 +39,13 @@ interface Match {
 const NICHES = ['SaaS', 'AI/ML', 'FinTech', 'Blockchain', 'HealthTech', 'BioTech', 'E-commerce', 'EdTech', 'FoodTech', 'CleanTech'];
 const STAGES = ['Pre-seed', 'Seed', 'Series A', 'Series B', 'Launched'];
 
+/** Same as README + `npm run local:demo` / add_demo_user_local.js */
+const DEMO_EMAIL = 'demo@skr.com';
+const DEMO_PASSWORD = '123456';
+
+const showDemoLogin =
+  import.meta.env.DEV || import.meta.env.VITE_SHOW_DEMO_LOGIN === 'true';
+
 // Helper to normalize type (database uses capitalized, code uses lowercase)
 const normalizeType = (type: string): 'project' | 'investor' => {
   const lower = type.toLowerCase();
@@ -532,6 +539,27 @@ const App: React.FC = () => {
             >
               {isSignUp ? 'Already have an account? Sign In' : "Don't have an account? Sign Up"}
             </button>
+            {showDemoLogin && !isSignUp ? (
+              <div className="pt-2 border-t border-white/10 space-y-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail(DEMO_EMAIL);
+                    setPassword(DEMO_PASSWORD);
+                    void handleSignIn(DEMO_EMAIL, DEMO_PASSWORD);
+                  }}
+                  className="w-full py-3 rounded-xl font-medium bg-white/10 border border-white/20 text-white hover:bg-white/15 transition disabled:opacity-50"
+                  disabled={loading}
+                >
+                  Sign in as demo
+                </button>
+                <p className="text-center text-xs text-gray-400 leading-relaxed">
+                  {DEMO_EMAIL} · password <span className="text-gray-300">{DEMO_PASSWORD}</span>
+                  <br />
+                  Local: run <code className="text-cyan-200/90">npm run local:demo</code> once if sign-in fails.
+                </p>
+              </div>
+            ) : null}
           </div>
         </div>
       </div>
